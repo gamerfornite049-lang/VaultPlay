@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>VaultPlay</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="scanlines"></div>
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-emblem">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <polygon points="20,2 38,11 38,29 20,38 2,29 2,11" fill="none" stroke="url(#hexGrad)" stroke-width="1.5"/>
+          <polygon points="20,8 33,14.5 33,25.5 20,32 7,25.5 7,14.5" fill="url(#hexFill)" opacity=".15"/>
+          <text x="20" y="26" text-anchor="middle" font-family="Rajdhani" font-weight="700" font-size="16" fill="url(#hexGrad)">V</text>
+          <defs>
+            <linearGradient id="hexGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00f5ff"/>
+              <stop offset="100%" stop-color="#ff0090"/>
+            </linearGradient>
+            <linearGradient id="hexFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00f5ff"/>
+              <stop offset="100%" stop-color="#ff0090"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="brand-glow"></div>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">VAULTPLAY</div>
+        <div class="brand-sub">// UNBLOCKED ARCADE</div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <svg class="search-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="m16 16-3.5-3.5"/></svg>
+      <input id="searchInput" type="text" placeholder="search games..." autocomplete="off" spellcheck="false"/>
+      <div class="search-line"></div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">// CATEGORIES</div>
+      <button class="nb active" data-cat="all">
+        <span class="nb-dot" style="background:var(--c-cyan)"></span>
+        <span class="nb-txt">All Games</span>
+        <span class="nb-n" id="count-all"></span>
+      </button>
+      <button class="nb" data-cat="action">
+        <span class="nb-dot" style="background:#ff0090"></span>
+        <span class="nb-txt">Action</span>
+        <span class="nb-n" id="count-action"></span>
+      </button>
+      <button class="nb" data-cat="arcade">
+        <span class="nb-dot" style="background:#ffd600"></span>
+        <span class="nb-txt">Arcade</span>
+        <span class="nb-n" id="count-arcade"></span>
+      </button>
+      <button class="nb" data-cat="puzzle">
+        <span class="nb-dot" style="background:#00f5ff"></span>
+        <span class="nb-txt">Puzzle</span>
+        <span class="nb-n" id="count-puzzle"></span>
+      </button>
+      <button class="nb" data-cat="strategy">
+        <span class="nb-dot" style="background:#39ff14"></span>
+        <span class="nb-txt">Strategy</span>
+        <span class="nb-n" id="count-strategy"></span>
+      </button>
+      <button class="nb" data-cat="sandbox">
+        <span class="nb-dot" style="background:#a3e635"></span>
+        <span class="nb-txt">Sandbox</span>
+        <span class="nb-n" id="count-sandbox"></span>
+      </button>
+      <button class="nb" data-cat="casual">
+        <span class="nb-dot" style="background:#bf5fff"></span>
+        <span class="nb-txt">Casual</span>
+        <span class="nb-n" id="count-casual"></span>
+      </button>
+      <button class="nb" data-cat="fighting">
+        <span class="nb-dot" style="background:#ff4d00"></span>
+        <span class="nb-txt">Fighting</span>
+        <span class="nb-n" id="count-fighting"></span>
+      </button>
+      <button class="nb" data-cat="sports">
+        <span class="nb-dot" style="background:#00cfff"></span>
+        <span class="nb-txt">Sports</span>
+        <span class="nb-n" id="count-sports"></span>
+      </button>
+      <button class="nb" data-cat="racing">
+        <span class="nb-dot" style="background:#ff6b00"></span>
+        <span class="nb-txt">Racing</span>
+        <span class="nb-n" id="count-racing"></span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sf-row">
+        <div class="sf-stat"><div class="sf-n" id="total-count">72</div><div class="sf-l">GAMES</div></div>
+        <div class="sf-div"></div>
+        <div class="sf-stat"><div class="sf-n">FREE</div><div class="sf-l">ALWAYS</div></div>
+        <div class="sf-div"></div>
+        <div class="sf-stat"><div class="sf-n">0</div><div class="sf-l">DL REQ</div></div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- hamburger -->
+  <button class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- ══ MAIN ══ -->
+  <main class="main">
+
+    <section class="hero">
+      <div class="hero-track" id="featuredTrack"></div>
+      <button class="hero-arr hero-prev" id="featPrev">&#10094;</button>
+      <button class="hero-arr hero-next" id="featNext">&#10095;</button>
+      <div class="hero-dots" id="featDots"></div>
+    </section>
+
+    <div class="lib-bar">
+      <div class="lib-title-wrap">
+        <div class="lib-slash">//</div>
+        <h2 class="lib-title" id="libTitle">ALL GAMES</h2>
+      </div>
+      <select id="sortSelect" class="sort-sel">
+        <option value="default">DEFAULT</option>
+        <option value="az">A → Z</option>
+        <option value="rating">TOP RATED</option>
+      </select>
+    </div>
+
+    <div class="game-grid" id="gameGrid"></div>
+
+    <div class="no-results hidden" id="noResults">
+      <div class="nr-code">404</div>
+      <div class="nr-msg">NO GAMES FOUND</div>
+      <div class="nr-hint">try a different search or category</div>
+    </div>
+
+  </main>
+
+  <!-- ══ MODAL ══ -->
+  <div class="modal hidden" id="modal">
+    <div class="modal-bg" id="modalBackdrop"></div>
+    <div class="modal-box" id="modalPanel">
+
+      <div class="mbox-header" id="mboxHeader">
+        <div class="mh-left">
+          <div class="mh-logo-wrap">
+            <img id="mhLogo" class="mh-logo" src="" alt=""/>
+            <div id="mhFallback" class="mh-fallback hidden"></div>
+          </div>
+          <div>
+            <div id="mhTitle" class="mh-title"></div>
+            <div id="mhTags" class="mh-tags"></div>
+          </div>
+        </div>
+        <div class="mh-right">
+          <button class="mh-btn" id="btnFullscreen" title="Open Fullscreen (F)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+          </button>
+          <button class="mh-btn mh-close" id="modalClose" title="Close (Esc)">✕</button>
+        </div>
+      </div>
+
+      <div class="game-stage" id="game-stage-wrap">
+        <div class="stage-loader" id="stageLoader">
+          <div class="loader-hex" id="loaderRing">
+            <div class="lh-ring lh-r1"></div>
+            <div class="lh-ring lh-r2"></div>
+            <div class="lh-core"></div>
+          </div>
+          <div class="loader-status" id="loaderStatus">LOADING...</div>
+          <div class="loader-hint" id="loaderHint">AUTO-SWITCHING SOURCES IF BLOCKED</div>
+        </div>
+        <iframe
+          id="gameFrame"
+          src=""
+          title="Game"
+          allow="gamepad *; autoplay; fullscreen *; pointer-lock *"
+          sandbox="allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-presentation allow-scripts allow-same-origin allow-top-navigation-by-user-activation"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/games.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/carousel.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/fullscreen.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
